@@ -22,7 +22,7 @@
 
     /* Featured cards: data-featured in the HTML is the public setting.
        Open the page with ?edit to show star toggles (saved in this browser only). */
-    var editMode = /[?&]edit(=|&|$)/.test(location.search);
+    var editMode = /[?&]edit(=|&|$)/.test(location.search) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     var featuredStore = {};
     if (/[?&]edit=reset/.test(location.search)) {
       try { localStorage.removeItem("featuredOverrides"); } catch (e) {}
